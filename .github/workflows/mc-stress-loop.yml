@@ -1,0 +1,20 @@
+﻿name: mc-stress-loop
+
+on:
+  workflow_run:
+    workflows: ["mc-stress"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  relaunch:
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Queue next block
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run mcstress.yml -R "${{ github.repository }}"

@@ -18,11 +18,11 @@ on:
       conns:
         description: Workers (status/login) or socket cap (hold)
         required: true
-        default: "4000"
+        default: "2000"
       duration:
         description: Seconds
         required: true
-        default: "120"
+        default: "0"
       shards:
         description: Parallel runners (max 20 on free plan)
         required: true
@@ -47,7 +47,7 @@ jobs:
   attack:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 360
     continue-on-error: true
     strategy:
       fail-fast: false
