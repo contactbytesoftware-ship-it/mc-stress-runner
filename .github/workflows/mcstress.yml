@@ -14,11 +14,11 @@ on:
       mode:
         description: status | login | hold
         required: true
-        default: hold
+        default: login
       conns:
         description: Workers (status/login) or socket cap (hold)
         required: true
-        default: "2000"
+        default: "800"
       duration:
         description: Seconds
         required: true
